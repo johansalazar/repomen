@@ -136,10 +136,17 @@ api.MapPut("/{id}", async (string id, HttpRequest req, IRepositorio repo, IAlmac
     return Results.Ok(Vista(r));
 });
 
-// DELETE: borra el documento y sus fotos.
+// DELETE: borra el documento y sus fotos, pero solo si el reporte tiene al menos
+// DIAS_MIN_ELIMINAR días desde su creación (30 por defecto).
+var diasMinEliminar = int.TryParse(Environment.GetEnvironmentVariable("DIAS_MIN_ELIMINAR"), out var dm) ? dm : 30;
 api.MapDelete("/{id}", async (string id, IRepositorio repo, IAlmacen almacen) =>
 {
     if (await repo.ObtenerAsync(id) is not { } r) return Results.NotFound();
+    var creado = DateTime.Parse(r.CreadoUtc, null, System.Globalization.DateTimeStyles.RoundtripKind).ToUniversalTime();
+    var dias = (int)(DateTime.UtcNow - creado).TotalDays;
+    if (dias < diasMinEliminar)
+        return Results.Json(new { error = $"Solo se puede eliminar después de {diasMinEliminar} días de creado; faltan {diasMinEliminar - dias}." },
+            statusCode: StatusCodes.Status409Conflict);
     foreach (var o in r.Fotos.Where(o => !string.IsNullOrEmpty(o))) await almacen.EliminarAsync(o);
     await repo.EliminarAsync(id);
     return Results.NoContent();
