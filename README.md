@@ -73,7 +73,7 @@ No se publica un APK ya compilado porque incluiría la llave de la API.
 
 ## Crear los servicios en Google Cloud
 
-Los pasos completos, con los comandos de `gcloud` para Cloud Shell, están en la sección 6 del documento de `docs/`.
+Los pasos completos, con los comandos de `gcloud` para Cloud Shell, están en el apartado «Paso a paso: crear los servicios en Google Cloud» del documento de `docs/`.
 
 ## Limitaciones conocidas
 
