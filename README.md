@@ -13,6 +13,11 @@ App Repomen (Kotlin + Compose) ──HTTPS + X-Api-Key──▶ Cloud Run (API .
                                                                               └──▶ Cloud Storage (fotos)
 ```
 
+## Enlaces
+
+- **Swagger (API en Google Cloud):** https://reportes-api-349070679409.southamerica-east1.run.app/ — botón *Authorize* para escribir la llave de la API (se entrega por separado); `/health` no la necesita.
+- **Repositorio:** https://github.com/johansalazar/repomen
+
 ## Pantallas de la app
 
 1. **Enrolamiento**: una sola vez por dispositivo (nombre, documento, teléfono y PIN de 4 dígitos).
