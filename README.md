@@ -17,7 +17,7 @@ App Repomen (Kotlin + Compose) ──HTTPS + X-Api-Key──▶ Cloud Run (API .
 
 1. **Enrolamiento**: una sola vez por dispositivo (nombre, documento, teléfono y PIN de 4 dígitos).
 2. **Ingreso**: entra con el PIN.
-3. **Lista de reportes**: muestra los del documento enrolado. **Eliminar** solo se habilita a los 30 días de creado el reporte.
+3. **Lista de reportes**: muestra los del documento enrolado. **Eliminar** solo se habilita a los 30 días de creado el reporte (la API también lo exige y responde 409 antes de ese plazo; configurable con `DIAS_MIN_ELIMINAR`).
 4. **Nuevo reporte**: formulario y cuatro fotos.
 5. **Editar reporte**: mismo formulario con los datos precargados.
 
@@ -72,6 +72,6 @@ Los pasos completos, con los comandos de `gcloud` para Cloud Shell, están en la
 
 ## Limitaciones conocidas
 
-- La regla de 30 días y el filtro por documento se aplican en la app, no en el servidor.
+- El filtro por documento se aplica en la app, no en el servidor (la regla de 30 días sí se valida en la API).
 - La llave de la API viaja dentro del APK; para uso real hace falta autenticación de usuarios.
-- El caso «Eliminar habilitado tras 30 días» no se pudo probar todavía por falta de reportes con esa antigüedad.
+- En la app, el caso «Eliminar habilitado tras 30 días» no se pudo probar por falta de reportes con esa antigüedad (en la API se probó con `DIAS_MIN_ELIMINAR=0`).
