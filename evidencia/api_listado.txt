@@ -1,0 +1,10 @@
+GET https://<servicio>.run.app/health
+{"estado":"ok","modo":"nube"}
+
+GET /api/reportes  (sin X-Api-Key)  -> HTTP 401
+
+GET /api/reportes  (con X-Api-Key)  -> HTTP 200
+- da44c7be  choque      Calle 26 con Carrera 7, Bo fotos=2  creado=2026-12-06T02:36:34
+- 187f5edb  volcamiento Bogotá                    fotos=2  creado=2026-12-06T02:25:53
+- eac1f545  choque      Bogotá                    fotos=2  creado=2026-12-06T02:21:51
+- 4cc9df0d  choque      bogota                     fotos=2  creado=2026-12-06T02:11:18

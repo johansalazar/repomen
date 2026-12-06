@@ -1,0 +1,20 @@
+# Secretos y configuración local
+local.properties
+*.keystore
+*.jks
+.env
+
+# Compilados
+apk/
+**/bin/
+**/obj/
+build/
+.gradle/
+.idea/
+*.iml
+*.apk
+captures/
+
+# Datos de prueba locales de la API
+backend/datos/
+backend/uploads/
